@@ -1,0 +1,12 @@
+Không dùng System.out.println() trên Production
+- Không lưu được lịch sử lâu dài:
+  Khi server restart hoặc ứng dụng crash, t
+  oàn bộ log in ra console sẽ mất, rất khó debug lỗi Production.
+
+- Không hỗ trợ phân cấp log:
+  System.out.println() không có các mức log như INFO, WARN, ERROR, DEBUG
+  nên không thể lọc log theo mức độ quan trọng.
+
+- Hiệu năng và quản lý kém:
+  Việc in console liên tục làm chậm ứng dụng và không thể cấu hình ghi file, rolling log
+  hoặc gửi log đến hệ thống
